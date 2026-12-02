@@ -13,9 +13,10 @@
    AdminGate sends them to /login instead of showing the panel.
    ========================================================== */
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { imgSrc } from '@/lib/img';
 import type { AdminUser } from '@/lib/types';
 
-export const abs = (p?: string) => (p ? ('/' + p).replace(/^\/+/, '/') : '');
+export const abs = (p?: string) => (p ? imgSrc(p) : '');
 
 export async function api(path: string, opts?: RequestInit) {
   const res = await fetch('/api/admin' + path, {

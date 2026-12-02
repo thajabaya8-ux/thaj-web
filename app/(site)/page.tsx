@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSite } from '@/lib/siteContext';
-import { stockImg } from '@/lib/img';
+import { imgSrc, stockImg } from '@/lib/img';
 import { applyCount } from '@/lib/homeContent';
 import ProductCard from '@/components/ProductCard';
 import EdHead from '@/components/EdHead';
@@ -65,7 +65,7 @@ export default function HomePage() {
                 const label = it.kind === 'piece' ? pName(it.piece) : L(it.caption, it.captionAr) || 'THAJ';
                 return (
                   <Link key={`${marqueeItemKey(it)}-${i}`} className="hm-th" href={marqueeItemHref(it)} title={label}>
-                    <img src={`/${marqueeItemImg(it)}`} alt={label} loading="lazy" /><span>{label}</span>
+                    <img src={imgSrc(marqueeItemImg(it))} alt={label} loading="lazy" /><span>{label}</span>
                   </Link>
                 );
               })}
@@ -99,10 +99,10 @@ export default function HomePage() {
           </div>
           <div style={{ gridColumn: '7/13', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(14px,2vw,28px)' }}>
             <div className="rv" style={{ position: 'relative', overflow: 'hidden', aspectRatio: '3/4', background: 'var(--emerald)' }}>
-              <div className="veil" style={{ background: 'var(--emerald-deep)' }} /><Image src={`/${stockImg(settings, 4)}`} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" style={{ objectFit: 'cover' }} />
+              <div className="veil" style={{ background: 'var(--emerald-deep)' }} /><Image src={imgSrc(stockImg(settings, 4))} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" style={{ objectFit: 'cover' }} />
             </div>
             <div className="rv" style={{ position: 'relative', overflow: 'hidden', aspectRatio: '3/4', background: 'var(--emerald)', marginTop: 'clamp(24px,5vw,70px)' }}>
-              <div className="veil" style={{ background: 'var(--emerald-deep)' }} /><Image src={`/${stockImg(settings, 7)}`} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" style={{ objectFit: 'cover' }} />
+              <div className="veil" style={{ background: 'var(--emerald-deep)' }} /><Image src={imgSrc(stockImg(settings, 7))} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" style={{ objectFit: 'cover' }} />
             </div>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function HomePage() {
         <div className="compose">
           {Object.entries(collections).map(([k, c], i) => (
             <Link key={k} className={`card rv ${['c-1', 'c-2', 'c-3', 'c-4'][i]}`} href={`/collections/${k}`}>
-              <div className="frame" style={{ aspectRatio: i % 2 ? '3/4' : '4/5' }}><div className="veil" /><Image src={`/${c.img}`} alt="" fill sizes="(max-width: 640px) 50vw, 25vw" /></div>
+              <div className="frame" style={{ aspectRatio: i % 2 ? '3/4' : '4/5' }}><div className="veil" /><Image src={imgSrc(c.img)} alt="" fill sizes="(max-width: 640px) 50vw, 25vw" /></div>
               <div className="meta">
                 <h3>{esc(L(c.name, c.nameAr))}</h3>
                 <div className="pr" style={{ fontSize: 11, letterSpacing: '.2em', fontFamily: 'var(--sans)', textTransform: 'uppercase' }}>{esc(L(c.line, c.lineAr))}</div>
@@ -126,7 +126,7 @@ export default function HomePage() {
       <section className="tone pad">
         <div className="wrap split">
           <div className="rv" style={{ gridColumn: '1/7', position: 'relative', overflow: 'hidden', aspectRatio: '4/3', background: 'var(--sand)' }}>
-            <div className="veil" /><Image src={`/${stockImg(settings, 8)}`} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: '50% 30%' }} />
+            <div className="veil" /><Image src={imgSrc(stockImg(settings, 8))} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: '50% 30%' }} />
           </div>
           <div style={{ gridColumn: '8/13' }}>
             <div className="lbl rv" style={{ color: 'var(--gold)', marginBottom: 18 }}>{L(esc(settings.home_s4_eyebrow_en), esc(settings.home_s4_eyebrow_ar))}</div>

@@ -1,11 +1,13 @@
 /* ==========================================================
    THAJ — r2
-   Cloudflare R2 client (S3-compatible API) for admin-uploaded
-   piece/collection photos. Buckets are kept private —
-   app/assets/uploads/[filename]/route.ts proxies reads through
-   this app's own origin instead, so no public R2 access needs
-   to be configured and the existing 'assets/uploads/...' image
-   paths stored in the DB keep working unchanged.
+   Cloudflare R2 client (S3-compatible API), used server-side for
+   writes (admin photo uploads, payment receipts) and for reading
+   back the private payment receipts (app/api/orders/receipt,
+   app/api/admin/orders/[id]/receipt) — those stay proxied through
+   this app since they're not public. Public piece/collection
+   photos are served straight from R2's own public bucket URL
+   instead (see lib/img.ts's imgSrc()), bypassing this client, this
+   app's origin, and Vercel's image optimizer entirely.
    ========================================================== */
 import { S3Client } from '@aws-sdk/client-s3';
 

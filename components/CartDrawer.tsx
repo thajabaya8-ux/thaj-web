@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useSite } from '@/lib/siteContext';
+import { imgSrc } from '@/lib/img';
 
 export default function CartDrawer() {
   const { L, esc, cart, byId, qty, rmItem, cartTotalEgp, itemPrice, money, drawerOpen, setDrawerOpen } = useSite();
@@ -23,7 +24,7 @@ export default function CartDrawer() {
             const img = colr?.images[0] || p.img;
             return (
               <div className="citem" key={`${c.pid}-${c.size}-${c.color || ''}-${i}`}>
-                <img src={`/${img}`} alt="" />
+                <img src={imgSrc(img)} alt="" />
                 <div className="ci">
                   <div className="top">
                     <span className="h-s" style={{ fontSize: 17 }}>{esc(p.n)}</span>

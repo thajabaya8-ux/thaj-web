@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSite } from '@/lib/siteContext';
 import { isFreeShipping } from '@/lib/payment';
 import { deliveryEstimate } from '@/lib/delivery';
+import { imgSrc } from '@/lib/img';
 import Mast from '@/components/Mast';
 
 export default function CartPage() {
@@ -35,7 +36,7 @@ export default function CartPage() {
           return (
             <div className="split cart-row rv" key={`${c.pid}-${c.size}-${c.color || ''}-${i}`} style={{ gridTemplateColumns: 'repeat(12,1fr)', padding: '26px 0', borderBottom: '1px solid var(--line-soft)', alignItems: 'center' }}>
               <div className="cr-img" style={{ gridColumn: '1/3', position: 'relative', overflow: 'hidden', aspectRatio: '3/4', background: 'var(--sand)' }}>
-                <Image src={`/${img}`} alt="" fill sizes="(max-width: 640px) 100px, 200px" style={{ objectFit: 'cover' }} />
+                <Image src={imgSrc(img)} alt="" fill sizes="(max-width: 640px) 100px, 200px" style={{ objectFit: 'cover' }} />
               </div>
               <div className="cr-info" style={{ gridColumn: '4/8' }}>
                 <div className="h-s">{pName(p)}</div>

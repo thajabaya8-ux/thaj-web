@@ -2,9 +2,9 @@ import type { NextConfig } from 'next';
 
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-// Applies to every response this app sends, including the app/api/* and
-// app/assets/uploads/* route handlers — there's no separate backend process
-// with its own header config anymore, everything is this one Next.js app.
+// Applies to every response this app sends, including every app/api/*
+// route handler — there's no separate backend process with its own
+// header config anymore, everything is this one Next.js app.
 // 'unsafe-inline' on script-src is required for Next's own hydration data
 // scripts (self.__next_f.push(...)); unlike the old vanilla-JS site, this
 // app has no onclick="" attributes (React uses event delegation), so no
@@ -36,7 +36,12 @@ const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com${IS_PROD ? '' : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://www.facebook.com https://www.googletagmanager.com https://www.google-analytics.com",
+  // pub-....r2.dev is the public Cloudflare R2 bucket every admin-uploaded
+  // photo is served from directly (see lib/img.ts's imgSrc()) — without
+  // it here the browser's own CSP blocks every product/collection photo
+  // outright, the same silent-block failure mode as the Meta Pixel note
+  // above.
+  "img-src 'self' data: https://pub-2afc878bd6a24bb7bc600cc6c1f0b2a3.r2.dev https://www.facebook.com https://www.googletagmanager.com https://www.google-analytics.com",
   "font-src 'self'",
   "connect-src 'self' https://www.facebook.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com",
   "frame-src https://www.googletagmanager.com",
@@ -48,6 +53,12 @@ const CSP = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false, // don't advertise "X-Powered-By: Next.js" to every visitor
+  // Every photo this site shows is already served directly from Cloudflare
+  // R2 (see lib/img.ts's imgSrc()) — running them through Vercel's own
+  // image optimizer on top of that would both re-introduce the exact
+  // "Image Optimization Transformation / Cache Writes" billing this change
+  // exists to eliminate, and buy nothing, since R2 is the origin either way.
+  images: { unoptimized: true },
   async headers() {
     return [{
       source: '/:path*',

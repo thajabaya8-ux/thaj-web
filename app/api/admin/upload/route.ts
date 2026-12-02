@@ -1,6 +1,9 @@
-/* Files are pushed to R2; app/assets/uploads/[filename]/route.ts proxies
-   them back out under the same 'assets/uploads/...' path the DB has
-   always stored. See lib/imageValidation.ts for the magic-byte check. */
+/* Files are pushed to R2 under their bare generated filename; the
+   'assets/uploads/' prefix returned below exists only so the DB-stored
+   path reads sensibly — lib/img.ts's imgSrc() strips it back off to get
+   the real object key when building the public R2 URL a photo is
+   actually served from. See lib/imageValidation.ts for the magic-byte
+   check. */
 export const runtime = 'nodejs';
 
 import crypto from 'crypto';

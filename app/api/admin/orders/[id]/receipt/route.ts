@@ -1,6 +1,8 @@
 /* Streams the payment receipt for one order from R2 — admin-only, unlike
-   assets/uploads/* which is publicly proxied. Receipts are payment proof
-   tied to a specific customer's order, not general site imagery. */
+   public piece/collection photos, which are served straight from R2's
+   public bucket URL (see lib/img.ts's imgSrc()) since they need no auth
+   at all. Receipts are payment proof tied to a specific customer's
+   order, not general site imagery. */
 export const runtime = 'nodejs';
 
 import { GetObjectCommand } from '@aws-sdk/client-s3';
