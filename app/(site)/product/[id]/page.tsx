@@ -6,6 +6,7 @@ import { useSite, effectivePrice, availableStock, colorSoldOut } from '@/lib/sit
 import { SIZES } from '@/lib/siteContext';
 import { isFreeShipping } from '@/lib/payment';
 import { deliveryEstimate } from '@/lib/delivery';
+import { imgSrc } from '@/lib/img';
 import { trackPixel } from '@/lib/pixel';
 import { trackEvent } from '@/lib/analytics';
 import ProductCard from '@/components/ProductCard';
@@ -57,7 +58,7 @@ function ProductPageInner() {
     // `Image` here is the next/image component (imported below for the
     // thumbnails/gallery), not the DOM constructor — window.Image reaches
     // the real one.
-    galleryPaths.forEach((img) => { const im = new window.Image(); im.src = `/${img}`; });
+    galleryPaths.forEach((img) => { const im = new window.Image(); im.src = imgSrc(img); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [galleryPaths.join('|')]);
 
@@ -134,7 +135,7 @@ function ProductPageInner() {
       <section className="pdp">
         <div className="gal">
           <div className="gal-main" onPointerDown={onGalPointerDown} onPointerUp={onGalPointerUp}>
-            <img key={activeImg} src={`/${activeImg}`} alt={activeIsPants ? L('Trousers', 'البنطلون') : pName(p)} />
+            <img key={activeImg} src={imgSrc(activeImg)} alt={activeIsPants ? L('Trousers', 'البنطلون') : pName(p)} />
             {activeIsPants && <span className="gal-pants-tag">{L('Trousers', 'البنطلون')}</span>}
             {gallery.length > 1 && (
               <>
@@ -147,7 +148,7 @@ function ProductPageInner() {
             <div className="gal-thumbs">
               {gallery.map((g, i) => (
                 <button key={g.img + i} type="button" className={i === active ? 'on' : ''} onClick={() => setActive(i)}>
-                  <Image src={`/${g.img}`} alt="" fill sizes="52px" />
+                  <Image src={imgSrc(g.img)} alt="" fill sizes="52px" />
                   {g.isPants && <span className="gal-pants-tag">{L('Trousers', 'بنطلون')}</span>}
                 </button>
               ))}
@@ -185,7 +186,7 @@ function ProductPageInner() {
                   card snapped back to invisible right as it was tapped. */}
               <div className="rv pants-select" data-on={withPants || undefined}>
                 <div className="ps-img">
-                  <Image src={`/${p.pantsImg}`} alt="" fill sizes="96px" />
+                  <Image src={imgSrc(p.pantsImg)} alt="" fill sizes="96px" />
                   <span className="ps-check">
                     <svg viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </span>
@@ -288,7 +289,7 @@ function ProductPageInner() {
             ))}
           </div>
           <div className="rv" style={{ gridColumn: '7/13', position: 'relative', overflow: 'hidden', aspectRatio: '4/3', background: 'var(--sand)' }}>
-            <div className="veil" /><Image src={`/${p.img}`} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: '50% 60%' }} />
+            <div className="veil" /><Image src={imgSrc(p.img)} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: '50% 60%' }} />
           </div>
         </div>
       </section>

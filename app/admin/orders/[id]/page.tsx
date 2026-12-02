@@ -6,6 +6,7 @@ import { useAdminFetch } from '@/lib/useAdminFetch';
 import { useAdmin } from '@/lib/adminContext';
 import { downloadWaybillPdf } from '@/lib/waybillPdf';
 import { trackEvent } from '@/lib/analytics';
+import { imgSrc } from '@/lib/img';
 import type { Order, Piece } from '@/lib/types';
 
 const FULFILMENT_STATUSES = ['Under Review', 'Confirmed', 'Preparing', 'Shipped', 'Delivered', 'Cancelled'];
@@ -125,7 +126,7 @@ export default function OrderDetailPage() {
             const colr = p && it.color ? p.colors.find((c) => c.id === it.color) : null;
             return (
               <div className="adm-row" style={{ gridTemplateColumns: '48px 1fr 70px 100px' }} key={i}>
-                {p ? <img className="thumb" src={`/${colr?.images[0] || p.img}`} alt="" /> : <span />}
+                {p ? <img className="thumb" src={imgSrc(colr?.images[0] || p.img)} alt="" /> : <span />}
                 <span className="body" style={{ fontSize: 12.5 }}>
                   {p ? L(p.n, p.ar) : it.id}<br />
                   <span style={{ color: 'var(--ink-faint)' }}>

@@ -19,6 +19,7 @@ import { useRouter } from 'next/navigation';
 import { useSite, effectivePrice } from '@/lib/siteContext';
 import type { MarqueeItem } from '@/lib/types';
 import { marqueeItemImg as itemImg, marqueeItemKey as itemKey, marqueeItemHref as itemHref } from '@/lib/marqueeItem';
+import { imgSrc } from '@/lib/img';
 
 const SLIDE_MS = 5000;
 const FADE_MS = 1500;
@@ -106,7 +107,7 @@ export default function HeroFilm({ items }: { items: MarqueeItem[] }) {
     const img = new Image();
     img.onload = commit;
     img.onerror = commit;
-    img.src = `/${itemImg(items[nextIdx])}`;
+    img.src = imgSrc(itemImg(items[nextIdx]));
   }, [current, top, items, reduced]);
 
   useEffect(() => { goToRef.current = goTo; }, [goTo]);
@@ -162,7 +163,7 @@ export default function HeroFilm({ items }: { items: MarqueeItem[] }) {
             <img
               key={i}
               className={`hf-img${top === i ? ' on' : ''}`}
-              src={`/${itemImg(lit)}`}
+              src={imgSrc(itemImg(lit))}
               alt={lit.kind === 'piece' ? pName(lit.piece) : (lit.caption || lit.captionAr || 'THAJ')}
               aria-hidden={top === i ? undefined : true}
             />

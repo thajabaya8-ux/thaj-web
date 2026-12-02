@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useSite } from '@/lib/siteContext';
 import { computeOrderTotals, isCodEnabled, isFreeShipping } from '@/lib/payment';
 import { deliveryEstimate } from '@/lib/delivery';
+import { imgSrc } from '@/lib/img';
 import { trackPixel } from '@/lib/pixel';
 import { trackEvent } from '@/lib/analytics';
 import Mast from '@/components/Mast';
@@ -273,7 +274,7 @@ export default function CheckoutPage() {
               const img = colr?.images[0] || p.img;
               return (
                 <div className="citem" key={`${c.pid}-${c.size}-${c.color || ''}-${i}`} style={{ gridTemplateColumns: '64px 1fr' }}>
-                  <img src={`/${img}`} alt="" />
+                  <img src={imgSrc(img)} alt="" />
                   <div className="ci">
                     <div className="top">
                       <span className="h-s" style={{ fontSize: 16 }}>{pName(p)}</span>

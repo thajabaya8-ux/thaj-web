@@ -9,6 +9,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useSite } from '@/lib/siteContext';
+import { imgSrc } from '@/lib/img';
 import EdHead from './EdHead';
 import type { ReviewPhoto } from '@/lib/types';
 
@@ -33,7 +34,7 @@ export default function CustomerReviews() {
           return (
             <div className="card" style={{ cursor: 'default' }} key={p.id}>
               <div className="frame">
-                <Image src={`/${p.img}`} alt={caption || 'THAJ'} fill sizes="(max-width: 640px) 50vw, 25vw" style={{ objectFit: 'cover' }} />
+                <Image src={imgSrc(p.img)} alt={caption || 'THAJ'} fill sizes="(max-width: 640px) 50vw, 25vw" style={{ objectFit: 'cover' }} />
               </div>
               {caption && <div className="meta"><p className="body" style={{ fontSize: 12.5 }}>{caption}</p></div>}
             </div>

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSite, availableStock, colorSoldOut } from '@/lib/siteContext';
+import { imgSrc } from '@/lib/img';
 import type { Piece } from '@/lib/types';
 
 // A card only ever shows this many dots before folding the rest behind a
@@ -19,7 +20,7 @@ export default function ProductCard({ piece, className }: { piece?: Piece | null
   // blanks the card while the new photo fetches from scratch.
   const swatchPaths = piece ? [piece.img, ...piece.colors.map((c) => c.images[0]).filter((i): i is string => !!i)] : [];
   useEffect(() => {
-    swatchPaths.forEach((path) => { const im = new window.Image(); im.src = `/${path}`; });
+    swatchPaths.forEach((path) => { const im = new window.Image(); im.src = imgSrc(path); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [swatchPaths.join('|')]);
   if (!piece) return null;
@@ -55,7 +56,7 @@ export default function ProductCard({ piece, className }: { piece?: Piece | null
           className={`save ${saved ? 'on' : ''}`}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWish(piece.id); }}
         >{saved ? '●' : '○'}</button>
-        <Image key={img} src={`/${img}`} alt={pName(piece)} fill sizes="(max-width: 640px) 50vw, 25vw" style={shownOut ? { opacity: .55 } : undefined} />
+        <Image key={img} src={imgSrc(img)} alt={pName(piece)} fill sizes="(max-width: 640px) 50vw, 25vw" style={shownOut ? { opacity: .55 } : undefined} />
       </Link>
       {piece.colors.length > 0 && (
         <div className="card-colours">

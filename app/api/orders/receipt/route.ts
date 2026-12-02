@@ -1,9 +1,10 @@
 /* Public: a checkout in progress hasn't created an order yet, so this
    can't require a session — anyone completing checkout needs to attach
    a receipt before the order exists. The uploaded key is only ever
-   returned to admins (app/api/admin/orders/[id]/receipt), never proxied
-   publicly like assets/uploads/* — it's payment proof tied to a specific
-   order, not a piece/collection photo. */
+   returned to admins (app/api/admin/orders/[id]/receipt), never served
+   from R2's public bucket like piece/collection photos are (see
+   lib/img.ts's imgSrc()) — it's payment proof tied to a specific order,
+   not a piece/collection photo. */
 export const runtime = 'nodejs';
 
 import crypto from 'crypto';

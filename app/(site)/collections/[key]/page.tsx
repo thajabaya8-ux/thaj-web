@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { useSite } from '@/lib/siteContext';
+import { imgSrc } from '@/lib/img';
 import ProductCard from '@/components/ProductCard';
 
 export default function CollectionPage() {
@@ -15,7 +16,7 @@ export default function CollectionPage() {
   return (
     <>
       <section className="hero bleed rv" style={{ height: 'min(80vh,780px)' }}>
-        <Image src={`/${c.img}`} alt={L(c.name, c.nameAr)} fill sizes="100vw" style={{ objectPosition: '50% 26%' }} priority />
+        <Image src={imgSrc(c.img)} alt={L(c.name, c.nameAr)} fill sizes="100vw" style={{ objectPosition: '50% 26%' }} priority />
         <div className="h-in">
           <div className="lbl">{L('Chapter', 'فصل')} · {esc(L(c.mood, c.moodAr))}</div>
           <h1>{esc(L(c.line, c.lineAr))}</h1>

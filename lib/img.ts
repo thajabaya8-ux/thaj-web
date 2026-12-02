@@ -1,5 +1,28 @@
 import type { Settings } from '@/lib/types';
 
+// Admin-uploaded photos are pushed to Cloudflare R2 under their bare
+// filename as the object key (see app/api/admin/upload/route.ts's
+// PutObjectCommand) — the DB only ever stores that filename prefixed
+// with 'assets/uploads/' so the path reads sensibly, which means the
+// prefix has to come back off before it's a real R2 object key. These
+// are served straight from R2's own public bucket URL — never through
+// next/image's optimizer (see next.config.ts's images.unoptimized),
+// which ran on Vercel and was the entire cost driver behind Vercel's
+// "Image Optimization" billing line. Everything else — the bundled
+// default stock photos under assets/pieces/*, the logo under
+// assets/logo/* — is a static file in /public, already served by
+// Next.js itself for free, and stays a plain relative path.
+const R2_PUBLIC_BASE = 'https://pub-2afc878bd6a24bb7bc600cc6c1f0b2a3.r2.dev';
+const UPLOADS_PREFIX = 'assets/uploads/';
+
+export function imgSrc(path: string): string {
+  if (!path) return '';
+  const clean = path.replace(/^\/+/, '');
+  return clean.startsWith(UPLOADS_PREFIX)
+    ? `${R2_PUBLIC_BASE}/${clean.slice(UPLOADS_PREFIX.length)}`
+    : `/${clean}`;
+}
+
 // Decorative stock photos used outside of any single piece/collection
 // (hero backdrops, atelier steps) — these are the fallback defaults;
 // an admin can replace any of them from /admin/media, which stores the

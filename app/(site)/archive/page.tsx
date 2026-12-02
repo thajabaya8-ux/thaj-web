@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useSite } from '@/lib/siteContext';
+import { imgSrc } from '@/lib/img';
 import Mast from '@/components/Mast';
 
 export default function ArchivePage() {
@@ -23,7 +24,7 @@ export default function ArchivePage() {
         </div>
         {pieces.map((p) => (
           <Link key={p.id} className="arch-row rv" href={`/product/${p.id}`}>
-            <img className="thumb" src={`/${p.img}`} loading="lazy" alt="" />
+            <img className="thumb" src={imgSrc(p.img)} loading="lazy" alt="" />
             <div>
               <div className="nm">{pName(p)}</div>
               {p.ed && <div className="lbl" style={{ color: 'var(--ink-faint)', marginTop: 6 }}>{esc(p.ed)}</div>}
