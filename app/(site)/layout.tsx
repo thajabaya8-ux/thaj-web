@@ -24,9 +24,24 @@ export const metadata: Metadata = {
 // read, so Next would otherwise prerender them once at build time and
 // serve that same snapshot until the next deploy — a piece added (or
 // hidden) through the live admin panel wouldn't show up on the site
-// until someone redeployed. Forcing this layout dynamic makes every page
-// under it read the database fresh on each request instead.
-export const dynamic = 'force-dynamic';
+// until someone redeployed.
+//
+// force-dynamic (re-reading the DB on every single request, for every
+// visitor) fixed that, but it was also the single biggest driver of
+// Vercel's "Fast Origin Transfer" billing — getSiteData() below is the
+// whole catalog (every piece, every colour, every collection), and
+// force-dynamic meant that full payload went origin → edge again on
+// every page view, from every visitor, with zero caching at all.
+// getSiteData() is pure, unpersonalized DB data (no cookies, no
+// per-user state — see lib/api.ts), so it's exactly what ISR exists
+// for: revalidate re-reads the DB at most once per this many seconds
+// and serves everyone else a cached copy from the edge in between,
+// which is what actually gets billed less. An admin's change can take
+// up to this long to show up — real stock is never stale, though: the
+// order API (app/api/orders/route.ts) always re-checks and reserves
+// against the live DB at order time, regardless of what this cache
+// still shows.
+export const revalidate = 30;
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const { pieces, collections, settings } = await getSiteData();
